@@ -36,9 +36,9 @@
       align-items: flex-start;
       padding:
         max(24px, calc(16px + env(safe-area-inset-top)))
-        max(12px, calc(10px + env(safe-area-inset-left)))
+        max(10px, calc(8px + env(safe-area-inset-left)))
         max(65px, calc(56px + env(safe-area-inset-bottom)))
-        max(12px, calc(10px + env(safe-area-inset-right)));
+        max(10px, calc(8px + env(safe-area-inset-right)));
       font-family: 'Lora', serif;
       overflow-x: clip;
     }
@@ -110,7 +110,6 @@
       width: 100%;
     }
 
-    /* BANNERS SUPERIOR E INFERIOR */
     .franja-superior {
       position: relative;
       width: 100%;
@@ -133,7 +132,6 @@
       z-index: 1;
     }
 
-    /* Marco interior tipo "margensito" (por encima de las flores) */
     .margensito {
       position: relative;
       margin: 18px;
@@ -152,9 +150,6 @@
       -webkit-user-select: none;
     }
 
-    /* ============================================================
-       ANIMACIONES SUAVES PARA PNGs
-       ============================================================ */
     @keyframes aparecerFlotar {
       0% {
         opacity: 0;
@@ -203,9 +198,7 @@
       50% { transform: rotate(2.5deg); }
     }
 
-    /* ============================================================
-       AJUSTES INDIVIDUALES DE CADA PNG (PRIMERA SECCIÓN)
-       ============================================================ */
+    /* Tamaños y posiciones base (laptop y celular consistentes) */
     .lazo-arriba {
       width: 100%;
       top: 1px;
@@ -284,7 +277,7 @@
     }
 
     /* ============================================================
-       PÉTALOS CAYENDO (CUBREN TODA LA HOJA)
+       PÉTALOS CAYENDO
        ============================================================ */
     .contenedor-petalos {
       position: absolute;
@@ -351,9 +344,6 @@
       visibility: hidden;
     }
 
-    /* ============================================================
-       FIRMA CON CUADRO BLANCO TRANSLÚCIDO Y ANIMACIÓN CALIGRÁFICA
-       ============================================================ */
     .contenedor-firma {
       margin-top: 22px;
       text-align: right;
@@ -506,9 +496,6 @@
       border-radius: 6px;
     }
 
-    /* ============================================================
-       NUBECITAS CSS SUAVES FLOTANDO EN EL FONDO
-       ============================================================ */
     .nubecita {
       position: absolute;
       background: rgba(255, 255, 255, 0.92);
@@ -527,74 +514,23 @@
       border-radius: 50%;
     }
 
-    .nube-1 {
-      width: 82px;
-      height: 26px;
-      top: 72px;
-      left: -14px;
-      animation-delay: 0s;
-    }
-    .nube-1::before {
-      width: 36px;
-      height: 36px;
-      top: -16px;
-      left: 12px;
-    }
-    .nube-1::after {
-      width: 28px;
-      height: 28px;
-      top: -11px;
-      right: 12px;
-    }
+    .nube-1 { width: 82px; height: 26px; top: 72px; left: -14px; animation-delay: 0s; }
+    .nube-1::before { width: 36px; height: 36px; top: -16px; left: 12px; }
+    .nube-1::after { width: 28px; height: 28px; top: -11px; right: 12px; }
 
-    .nube-2 {
-      width: 90px;
-      height: 28px;
-      top: 410px;
-      right: -16px;
-      animation-delay: 2.2s;
-    }
-    .nube-2::before {
-      width: 40px;
-      height: 40px;
-      top: -18px;
-      left: 15px;
-    }
-    .nube-2::after {
-      width: 30px;
-      height: 30px;
-      top: -12px;
-      right: 14px;
-    }
+    .nube-2 { width: 90px; height: 28px; top: 410px; right: -16px; animation-delay: 2.2s; }
+    .nube-2::before { width: 40px; height: 40px; top: -18px; left: 15px; }
+    .nube-2::after { width: 30px; height: 30px; top: -12px; right: 14px; }
 
-    .nube-3 {
-      width: 78px;
-      height: 25px;
-      bottom: 220px;
-      left: -12px;
-      animation-delay: 4s;
-    }
-    .nube-3::before {
-      width: 34px;
-      height: 34px;
-      top: -15px;
-      left: 12px;
-    }
-    .nube-3::after {
-      width: 26px;
-      height: 26px;
-      top: -10px;
-      right: 12px;
-    }
+    .nube-3 { width: 78px; height: 25px; bottom: 220px; left: -12px; animation-delay: 4s; }
+    .nube-3::before { width: 34px; height: 34px; top: -15px; left: 12px; }
+    .nube-3::after { width: 26px; height: 26px; top: -10px; right: 12px; }
 
     @keyframes flotarNube {
       0%, 100% { transform: translateX(0px) translateY(0px); }
       50% { transform: translateX(8px) translateY(-5px); }
     }
 
-    /* ============================================================
-       FLORES DE SAKURA DECORATIVAS (sakura1.png, sakura2.png, sakura3.png)
-       ============================================================ */
     .sakura-deco {
       position: absolute;
       height: auto;
@@ -618,33 +554,11 @@
       50% { transform: rotate(4deg) translateY(-4px); }
     }
 
-    .sakura-1 {
-      width: 92px;
-      top: -18px;
-      right: -12px;
-    }
+    .sakura-1 { width: 92px; top: -18px; right: -12px; }
+    .sakura-2 { width: 88px; top: 34%; left: -20px; }
+    .sakura-3 { width: 95px; top: 66%; right: -18px; }
+    .sakura-4 { width: 85px; bottom: 85px; left: -14px; }
 
-    .sakura-2 {
-      width: 88px;
-      top: 34%;
-      left: -20px;
-    }
-
-    .sakura-3 {
-      width: 95px;
-      top: 66%;
-      right: -18px;
-    }
-
-    .sakura-4 {
-      width: 85px;
-      bottom: 85px;
-      left: -14px;
-    }
-
-    /* ============================================================
-       GALERÍA DE TARJETAS TIPO POLAROID CON ANIMACIÓN DE ENTRADA
-       ============================================================ */
     .galeria-universos {
       display: flex;
       flex-direction: column;
@@ -655,7 +569,7 @@
 
     .tarjeta-recuerdo {
       position: relative;
-      width: 88%;
+      width: 92%;
       background-color: #ffffff;
       padding: 12px 12px 18px;
       border-radius: 4px;
@@ -671,20 +585,9 @@
         box-shadow 0.3s ease;
     }
 
-    .tarjeta-recuerdo.izq {
-      align-self: flex-start;
-      --giro: -1.8deg;
-    }
-
-    .tarjeta-recuerdo.der {
-      align-self: flex-end;
-      --giro: 1.8deg;
-    }
-
-    .tarjeta-recuerdo.centro {
-      align-self: center;
-      --giro: -0.8deg;
-    }
+    .tarjeta-recuerdo.izq { align-self: flex-start; --giro: -1.8deg; }
+    .tarjeta-recuerdo.der { align-self: flex-end; --giro: 1.8deg; }
+    .tarjeta-recuerdo.centro { align-self: center; --giro: -0.8deg; }
 
     .tarjeta-recuerdo.visible {
       opacity: 1;
@@ -699,7 +602,6 @@
       }
     }
 
-    /* Cinta adhesiva decorativa (Washi Tape) encima de cada foto */
     .washi-tape {
       position: absolute;
       top: -11px;
@@ -768,9 +670,6 @@
       overflow-wrap: break-word;
     }
 
-    /* ============================================================
-       NOTA FINAL ESPECIAL ("¿NOS CONOCIMOS EN LA MEJOR ÉPOCA, NO?")
-       ============================================================ */
     .nota-epoca {
       position: relative;
       margin-top: 34px;
@@ -826,7 +725,7 @@
     }
 
     /* ============================================================
-       RESPONSIVE MÓVIL (IPHONE, ANDROID Y PANTALLAS PEQUEÑAS)
+       MÓVIL: CONSERVA POSICIÓN Y EVITA REDUCCIÓN EXCESIVA
        ============================================================ */
     @media (max-width: 520px) {
       .carta-hoja {
@@ -835,143 +734,32 @@
       }
 
       .margensito {
-        margin: 10px;
-        padding: 35px 14px;
+        margin: 12px;
+        padding: 40px 14px;
       }
 
-      .franja-superior,
-      .franja-inferior {
-        height: 90px;
-      }
+      .venado-1 { width: 132px; }
+      .personaje-1 { width: 142px; }
+      .flor-1 { width: 160px; }
+      .flor-2 { width: 115px; }
+      .flor-3 { width: 160px; }
+      .personaje-2 { width: 138px; left: 110px; }
 
-      .lazo-arriba {
-        width: 100%;
-        top: 78px;
-        left: 0px;
-      }
-
-      .venado-1 {
-        width: 112px;
-        top: 32px;
-        left: 20px;
-      }
-
-      .personaje-1 {
-        width: 92px;
-        top: 18px;
-        right: 12px;
-      }
-
-      .flor-1 {
-        width: 105px;
-        top: 165px;
-        left: -10px;
-      }
-
-      .flor-2 {
-        width: 105px;
-        top: 155px;
-        right: -12px;
-      }
-
-      .flor-3 {
-        width: 110px;
-        bottom: 135px;
-        right: -8px;
-      }
-
-      .personaje-2 {
-        width: 92px;
-        bottom: 12px;
-        left: 16px;
-      }
-
-      .lazo-abajo {
-        width: 100%;
-        bottom: 45px;
-        left: 0px;
-      }
-
-      h1 {
-        font-size: 2.05rem;
-      }
-
-      .contenido-carta p {
-        font-size: 0.98rem;
-        line-height: 1.78;
-      }
-
-      .firma {
-        font-size: 1.7rem;
-      }
-
-      .separador-centro {
-        font-size: 1.15rem;
-        padding: 4px 10px;
-      }
-
-      .seccion-recuerdos {
-        padding: 12px 10px 35px;
-      }
-
-      .marco-recuerdos {
-        padding: 22px 12px 28px;
-      }
-
-      .titulo-recuerdos {
-        font-size: 2rem;
+      .sakura-1, .sakura-2, .sakura-3, .sakura-4 {
+        width: 78px;
       }
 
       .tarjeta-recuerdo {
         width: 96%;
         padding: 10px 10px 16px;
       }
-
-      .frase-foto {
-        font-size: 0.89rem;
-      }
-
-      .nota-epoca {
-        padding: 18px 14px;
-      }
-
-      .nota-epoca h3 {
-        font-size: 1.75rem;
-      }
-
-      .sakura-1, .sakura-2, .sakura-3, .sakura-4 {
-        width: 66px;
-      }
-
-      .btn-musica {
-        padding: 7px 13px;
-        font-size: 0.8rem;
-      }
-    }
-
-    @media (max-width: 375px) {
-      .venado-1 {
-        width: 96px;
-        left: 10px;
-      }
-
-      .personaje-1,
-      .personaje-2 {
-        width: 82px;
-      }
-
-      h1 {
-        font-size: 1.85rem;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Pista de audio -->
   <audio id="musicaFondo" src="pista1.mp3" loop preload="auto" playsinline></audio>
 
-  <!-- Botón flotante discreto para controlar la música -->
   <button class="btn-musica" id="btnMusica" type="button" aria-label="Controlar música">
     <span class="icono-nota">♫</span>
     <span id="textoMusica">Escuchar canción</span>
@@ -980,9 +768,6 @@
   <article class="carta-hoja">
     <div class="contenedor-petalos" id="petalos"></div>
 
-    <!-- ============================================================
-         PRIMERA SECCIÓN: CARTA ORIGINAL (INTACTA)
-         ============================================================ -->
     <div class="seccion-carta">
       <header class="franja-superior"></header>
       <img src="lazo2.png" alt="Lazo horizontal superior" class="deco lazo-arriba">
@@ -1028,9 +813,6 @@
       <footer class="franja-inferior"></footer>
     </div>
 
-    <!-- ============================================================
-         SEPARADOR ENTRE LA CARTA Y LOS RECUERDOS
-         ============================================================ -->
     <div class="separador-seccion">
       <span class="separador-linea"></span>
       <div class="separador-centro">
@@ -1041,18 +823,13 @@
       <span class="separador-linea derecha"></span>
     </div>
 
-    <!-- ============================================================
-         SEGUNDA SECCIÓN: GALERÍA DE UNIVERSOS, NUBECITAS Y SAKURAS
-         ============================================================ -->
     <section class="seccion-recuerdos">
       <div class="marco-recuerdos">
 
-        <!-- Nubecitas flotantes -->
         <div class="nubecita nube-1"></div>
         <div class="nubecita nube-2"></div>
         <div class="nubecita nube-3"></div>
 
-        <!-- Flores de sakura que aparecen al hacer scroll -->
         <img src="sakura1.png" alt="Flor de sakura 1" class="sakura-deco sakura-1 animar-scroll">
         <img src="sakura2.png" alt="Flor de sakura 2" class="sakura-deco sakura-2 animar-scroll">
         <img src="sakura3.png" alt="Flor de sakura 3" class="sakura-deco sakura-3 animar-scroll">
@@ -1063,7 +840,6 @@
 
         <div class="galeria-universos">
 
-          <!-- 1. GATITAS -->
           <figure class="tarjeta-recuerdo izq animar-scroll">
             <span class="washi-tape"></span>
             <div class="marco-foto">
@@ -1075,7 +851,6 @@
             </figcaption>
           </figure>
 
-          <!-- 2. LOBAS -->
           <figure class="tarjeta-recuerdo der animar-scroll">
             <span class="washi-tape"></span>
             <div class="marco-foto">
@@ -1087,7 +862,6 @@
             </figcaption>
           </figure>
 
-          <!-- 3. CABALLOS -->
           <figure class="tarjeta-recuerdo izq animar-scroll">
             <span class="washi-tape"></span>
             <div class="marco-foto">
@@ -1099,7 +873,6 @@
             </figcaption>
           </figure>
 
-          <!-- 4. HALLOWEEN -->
           <figure class="tarjeta-recuerdo der animar-scroll">
             <span class="washi-tape"></span>
             <div class="marco-foto">
@@ -1111,7 +884,6 @@
             </figcaption>
           </figure>
 
-          <!-- 5. NAVIDAD -->
           <figure class="tarjeta-recuerdo centro animar-scroll">
             <span class="washi-tape"></span>
             <div class="marco-foto">
@@ -1125,7 +897,6 @@
 
         </div>
 
-        <!-- NOTA FINAL DE LA ÉPOCA -->
         <aside class="nota-epoca animar-scroll">
           <span class="nota-epoca-icono">🌸☁️♡</span>
           <h3>¿Nos conocimos en la mejor época, no?</h3>
@@ -1142,7 +913,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // 1) CONTROL DE MÚSICA (pista1.mp3)
       const audio = document.getElementById("musicaFondo");
       const btnMusica = document.getElementById("btnMusica");
       const textoMusica = document.getElementById("textoMusica");
@@ -1186,7 +956,6 @@
         }
       });
 
-      // 2) EFECTO MÁQUINA DE ESCRIBIR (Título y párrafos) + FIRMA CALIGRÁFICA AL FINAL
       const elementos = Array.from(document.querySelectorAll("#cartaTexto h1, #cartaTexto p"));
       const firmaEl = document.getElementById("firmaCarta");
 
@@ -1236,7 +1005,6 @@
 
       setTimeout(() => escribirElemento(0), 450);
 
-      // 3) GENERADOR DE PÉTALOS SUAVES
       const contenedorPetalos = document.getElementById("petalos");
       const hojaCarta = document.querySelector(".carta-hoja");
 
@@ -1266,7 +1034,6 @@
 
       setInterval(crearPetalo, 650);
 
-      // 4) ANIMACIÓN AL HACER SCROLL PARA FOTOS, SAKURAS Y NOTA FINAL
       const elementosScroll = document.querySelectorAll(".animar-scroll");
 
       if ("IntersectionObserver" in window) {
