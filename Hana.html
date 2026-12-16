@@ -455,7 +455,7 @@
     }
 
     /* ============================================================
-       SEGUNDA SECCIÓN: UNIVERSOS, NUBECITAS, SAKURAS Y RECUERDOS
+       SEGUNDA SECCIÓN: UNIVERSOS, SAKURAS Y RECUERDOS
        ============================================================ */
     .seccion-recuerdos {
       position: relative;
@@ -496,41 +496,10 @@
       border-radius: 6px;
     }
 
-    .nubecita {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 50px;
-      box-shadow: 0 6px 16px rgba(180, 130, 145, 0.16);
-      pointer-events: none;
-      z-index: 2;
-      animation: flotarNube 7s ease-in-out infinite;
-    }
-
-    .nubecita::before,
-    .nubecita::after {
-      content: '';
-      position: absolute;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 50%;
-    }
-
-    .nube-1 { width: 82px; height: 26px; top: 72px; left: -14px; animation-delay: 0s; }
-    .nube-1::before { width: 36px; height: 36px; top: -16px; left: 12px; }
-    .nube-1::after { width: 28px; height: 28px; top: -11px; right: 12px; }
-
-    .nube-2 { width: 90px; height: 28px; top: 410px; right: -16px; animation-delay: 2.2s; }
-    .nube-2::before { width: 40px; height: 40px; top: -18px; left: 15px; }
-    .nube-2::after { width: 30px; height: 30px; top: -12px; right: 14px; }
-
-    .nube-3 { width: 78px; height: 25px; bottom: 220px; left: -12px; animation-delay: 4s; }
-    .nube-3::before { width: 34px; height: 34px; top: -15px; left: 12px; }
-    .nube-3::after { width: 26px; height: 26px; top: -10px; right: 12px; }
-
-    @keyframes flotarNube {
-      0%, 100% { transform: translateX(0px) translateY(0px); }
-      50% { transform: translateX(8px) translateY(-5px); }
-    }
-
+    /* ============================================================
+       SAKURAS — AJUSTA AQUÍ TAMAÑO Y POSICIÓN DE CADA UNA
+       Cambia width, top, left/right o bottom según necesites.
+       ============================================================ */
     .sakura-deco {
       position: absolute;
       height: auto;
@@ -554,10 +523,33 @@
       50% { transform: rotate(4deg) translateY(-4px); }
     }
 
-    .sakura-1 { width: 92px; top: -18px; right: -12px; }
-    .sakura-2 { width: 88px; top: 34%; left: -20px; }
-    .sakura-3 { width: 95px; top: 66%; right: -18px; }
-    .sakura-4 { width: 85px; bottom: 85px; left: -14px; }
+    /* --- Sakura 1 --- */
+    .sakura-1 {
+      width: 92px;          /* ← tamaño */
+      top: -18px;           /* ← posición vertical */
+      right: -12px;         /* ← posición horizontal */
+    }
+
+    /* --- Sakura 2 --- */
+    .sakura-2 {
+      width: 88px;
+      top: 34%;
+      left: -20px;
+    }
+
+    /* --- Sakura 3 --- */
+    .sakura-3 {
+      width: 95px;
+      top: 66%;
+      right: -18px;
+    }
+
+    /* --- Sakura 4 --- */
+    .sakura-4 {
+      width: 85px;
+      bottom: 85px;
+      left: -14px;
+    }
 
     .galeria-universos {
       display: flex;
@@ -631,10 +623,17 @@
       border: 1px solid rgba(92, 22, 34, 0.1);
     }
 
+    /* Imágenes siempre dentro del marco.
+       object-fit: cover adapta cualquier imagen (horizontal o vertical).
+       object-position controla qué parte se ve:
+         - center / center top / center bottom
+         - o porcentajes: 50% 20%  (horizontal vertical)
+       Cambia object-position en cada img si la foto es vertical y quieres subirla o bajarla. */
     .marco-foto img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center; /* ← edita aquí si es vertical: center top / center bottom / 50% 30% etc. */
       display: block;
       transition: transform 0.6s ease;
     }
@@ -645,15 +644,16 @@
       }
     }
 
+    /* Etiqueta más pequeña */
     .etiqueta-universo {
       position: absolute;
       top: 8px;
       left: 8px;
       background-color: rgba(92, 22, 34, 0.85);
       color: var(--crema);
-      font-size: 0.72rem;
-      letter-spacing: 0.5px;
-      padding: 3px 10px;
+      font-size: 0.62rem;          /* ← más chiquita */
+      letter-spacing: 0.4px;
+      padding: 2px 8px;
       border-radius: 999px;
       -webkit-backdrop-filter: blur(2px);
       backdrop-filter: blur(2px);
@@ -775,7 +775,7 @@
       <img src="venado.png" alt="venado" class="deco venado-1">
       <img src="personaje1.png" alt="Personaje superior" class="deco personaje-1">
       <img src="flor1.png" alt="Rama de flores izquierda" class="deco flor-1">
-      <img src="flor2.png" alt="Flores superiores derechas" class="deco flor-2">
+      <img src="flor2.png" alt="" class="deco flor-2">
 
       <section class="margensito">
         <div class="contenido-carta" id="cartaTexto">
@@ -826,13 +826,10 @@
     <section class="seccion-recuerdos">
       <div class="marco-recuerdos">
 
-        <div class="nubecita nube-1"></div>
-        <div class="nubecita nube-2"></div>
-        <div class="nubecita nube-3"></div>
-
+        <!-- Sakuras (ajusta tamaño y posición en el CSS de arriba) -->
         <img src="sakura1.png" alt="Flor de sakura 1" class="sakura-deco sakura-1 animar-scroll">
-        <img src="sakura2.png" alt="Flor de sakura 2" class="sakura-deco sakura-2 animar-scroll">
-        <img src="sakura3.png" alt="Flor de sakura 3" class="sakura-deco sakura-3 animar-scroll">
+        <img src="sakura1.png" alt="Flor de sakura 2" class="sakura-deco sakura-2 animar-scroll">
+        <img src="sakura1.png" alt="Flor de sakura 3" class="sakura-deco sakura-3 animar-scroll">
         <img src="sakura1.png" alt="Flor de sakura 4" class="sakura-deco sakura-4 animar-scroll">
 
         <h2 class="titulo-recuerdos">Aventuras juntas ♡</h2>
@@ -892,6 +889,41 @@
             </div>
             <figcaption class="frase-foto">
               “Cerrando el año con espíritu navideño, lucecitas y el corazón bien calientito 🎄❄️”
+            </figcaption>
+          </figure>
+
+          <!-- ========== 3 FOTOS NUEVAS ========== -->
+
+          <figure class="tarjeta-recuerdo izq animar-scroll">
+            <span class="washi-tape"></span>
+            <div class="marco-foto">
+              <span class="etiqueta-universo">Universo Disney</span>
+              <img src="foto-disney.jpg" alt="Universo Disney" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="frase-foto">
+              “Entre princesas, canciones y magia… siempre juntas en este cuento ✨👑”
+            </figcaption>
+          </figure>
+
+          <figure class="tarjeta-recuerdo der animar-scroll">
+            <span class="washi-tape"></span>
+            <div class="marco-foto">
+              <span class="etiqueta-universo">Universo Barbie</span>
+              <img src="foto-barbie.jpg" alt="Universo Barbie" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="frase-foto">
+              “Rosita, brillitos y mil looks: nuestra era Barbie más glamurosa 💕🎀”
+            </figcaption>
+          </figure>
+
+          <figure class="tarjeta-recuerdo centro animar-scroll">
+            <span class="washi-tape"></span>
+            <div class="marco-foto">
+              <span class="etiqueta-universo">Universo Perritos</span>
+              <img src="foto-perritos.jpg" alt="Universo de perritos" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="frase-foto">
+              “Cola moviéndose, patitas y mucho amor… nuestro lado más tierno 🐶♡”
             </figcaption>
           </figure>
 
